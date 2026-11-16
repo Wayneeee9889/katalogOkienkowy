@@ -18,7 +18,7 @@ namespace katalogOkienkowy
     {
         public MainWindow()
         {
-            InitializeComponent();
+            //InitializeComponent();
 
             //stwórz listę kilku produktów
 
@@ -35,8 +35,8 @@ namespace katalogOkienkowy
 
             };
 
-            EtykietaLiczbaProduktow.Text = $"Liczba produktów: {listaProduktow.Count}";
-            EtykietaWartoscMagazynu.Text = $"Wartosc magazynu: {Product.ObliczWartoscMagazynu(listaProduktow):C}";
+            //EtykietaLiczbaProduktow.Text = $"Liczba produktów: {listaProduktow.Count}";
+            //EtykietaWartoscMagazynu.Text = $"Wartosc magazynu: {Product.ObliczWartoscMagazynu(listaProduktow):C}";
 
             //TextBlock dopisek = new TextBlock();
             //dopisek.Text = "to zostanie dodane";
