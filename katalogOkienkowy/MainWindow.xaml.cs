@@ -1,4 +1,5 @@
 ﻿using katalogOkienkowy;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -40,6 +41,7 @@ namespace katalogOkienkowy
             //przeniesione do AktualizujStatystyki() żeby można było z niej korzystać w
             //innych metodach klasy MainWindow
             AktualizujStatystyki();
+            ButtonDodaj.IsEnabled = false;
         }
         private void AktualizujStatystyki()
         {
@@ -119,11 +121,18 @@ namespace katalogOkienkowy
         private void TextBoxNazwaProduktu_TextChanged(object sender, TextChangedEventArgs e)
         {
             TextBox pole = (TextBox)sender;
-
-            if(pole == TextBoxCenaProduktu)
+            if (pole == TextBoxNazwaProduktu)
+            {
+                bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+            }
+            if (pole == TextBoxCenaProduktu || pole == TextBoxIloscProduktu)
             {
                 bool poprawneDane = true;
                 if (pole.Text == "") poprawneDane = false;
+                {
+                    poprawneDane = false;
+                }
                 if (!double.TryParse(pole.Text, out double wynik))
                 {
                     if (wynik < 0) poprawneDane = false;
@@ -131,10 +140,29 @@ namespace katalogOkienkowy
                 else
                 {
                     poprawneDane = false;
-                    pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
-                    ButtonDodaj.IsEnabled = poprawneDane;
+                }
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                if (TextBoxCenaProduktu.Background == Brushes.White &&
+                    TextBoxIloscProduktu.Background == Brushes.White &&
+                    TextBoxNazwaProduktu.Background == Brushes.White)
+                {
+                    ButtonDodaj.IsEnabled = true;
+                }
+                else
+                {
+                    ButtonDodaj.IsEnabled = false;
                 }
             }
         }
-    }
-}
+                public void GegrujPodglad()
+                {
+                    string podgladProduktu = string.Empty;
+                    podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, \n";
+                    podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, \n";
+                    podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}, \n";
+                    podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content},\n";
+                    podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
+                    EtykietaPodglad.Text = podgladProduktu;
+        }
+            }
+        }
