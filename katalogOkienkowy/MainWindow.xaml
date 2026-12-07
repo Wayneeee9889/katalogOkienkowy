@@ -48,30 +48,36 @@
                 <RowDefinition Height="auto" />
                 <RowDefinition Height="auto" />
                 <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Row="0" Grid.Column="0" Text="Nazwa produktu:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" TextChanged="TextBoxNazwaProduktu_TextChanged"  Margin="0 10"/>
             <!-- cena produktu -->
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" TextChanged="TextBoxNazwaProduktu_TextChanged" Margin="0 10"/>
             <!-- ilość produktu -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" TextChanged="TextBoxNazwaProduktu_TextChanged" Margin="0 10"/>
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center" Margin="0,10"/>
-            <ComboBox x:Name="ComboBoxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0 10">
-                <ComboBoxItem Content="Kategoria 1"/>
-                <ComboBoxItem Content="Kategoria 2"/>
-                <ComboBoxItem Content="Kategoria 3"/>
+            <ComboBox x:Name="ComboBoxKategoriaProduktu" 
+                      Grid.Row="3" Grid.Column="1" Margin="0 10"
+                      SelectionChanged="ComboBoxKategoriaProduktu_SelectionChanged">
+                <ComboBoxItem Content="Procesory"/>
+                <ComboBoxItem Content="Karty graficzne"/>
+                <ComboBoxItem Content="Płyty główne"/>
+                <ComboBoxItem Content="Pamięci RAM"/>
+                <ComboBoxItem Content="Dyski SSD"/>
             </ComboBox>
-            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10"
+            <CheckBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10" x:Name="CheckBoxDostepnoscProduktow"
                       Content="Produkt dostępny" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <Button Grid.Row="5" Grid.Column="0" Margin="0 10" Grid.ColumnSpan="2" Content="Dodaj" />
+            <Button Grid.Row="5" Grid.Column="0" x:Name="ButtonDodaj" Margin="0 10" Grid.ColumnSpan="2" Content="Dodaj" />
+            <TextBlock x:Name="EtykietaPodglad" Grid.Row="6" Grid.Column="1" Text="podgłąd" Margin="0 10"/>
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
             <Grid.RowDefinitions>
@@ -95,7 +101,7 @@
                 <TextBlock x:Name="EtykietaWartoscMagazynu" Text="0" FontSize="14"/>
             </StackPanel>
             <Button x:Name="ButtonUsun" Grid.Row="0" Grid.Column="2" Content="Usuń"/>
-            <Button x:Name="ButtonZamknij" Grid.Row="0" Grid.Column="3" Content="Zamknij"/>
+            <Button x:Name="ButtonZamknij" Grid.Row="0" Grid.Column="3" Content="Zamknij" Click="ZamknijOkno"/>
         </Grid>
     </Grid>
     <!--
