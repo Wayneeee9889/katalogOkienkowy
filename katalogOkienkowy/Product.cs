@@ -50,6 +50,7 @@ namespace katalogOkienkowy
         public string Category;
         public int Ammount { get; private set; }
         public int MinimalAmmount { get; set; }
+        public bool Dostepny { get; set; }
 
         //właściwość wyliczana - nie przechowujemy tego tylko liczymy na żywo
         public double WarehouseValue

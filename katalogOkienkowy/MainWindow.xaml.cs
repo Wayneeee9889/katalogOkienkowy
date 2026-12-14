@@ -81,10 +81,10 @@ namespace katalogOkienkowy
                 e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
             }
         }
-        
+
         private void ZmianaDostepnosci(object sender, RoutedEventArgs e)
         {
-            if(CheckBoxDostepnoscProduktow.IsChecked == true)
+            if (CheckBoxDostepnoscProduktow.IsChecked == true)
             {
                 CheckBoxDostepnoscProduktow.Content = "Produkt dostępny";
             }
@@ -102,7 +102,7 @@ namespace katalogOkienkowy
             if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
-                EtykietaPodglad.Text = $"Wybrano kategorię: {wybranaKategoria}";
+                EtykietaKomunikat.Text = $"Wybrano kategorię: {wybranaKategoria}";
             }
         }
 
@@ -114,55 +114,128 @@ namespace katalogOkienkowy
             if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
-                EtykietaPodglad.Text = $"Wybrano kategorię: {wybranaKategoria}";
+                EtykietaKomunikat.Text = $"Wybrano kategorię: {wybranaKategoria}";
             }
         }
 
-        private void TextBoxNazwaProduktu_TextChanged(object sender, TextChangedEventArgs e)
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
         {
+            //najpierw identyfikujemy ktore z trzech pól wysłało zdarzenie TextChanged
             TextBox pole = (TextBox)sender;
+
             if (pole == TextBoxNazwaProduktu)
             {
+                //sprawdzamy czy pole nie jest puste
                 bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                //zmień kolor pola w zależności od poprawności danych
                 pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+
             }
+
             if (pole == TextBoxCenaProduktu || pole == TextBoxIloscProduktu)
             {
+                //sprawdzamy poprawność liczbową wprowadzonych danych
                 bool poprawneDane = true;
-                if (pole.Text == "") poprawneDane = false;
+                //jeżeli pole jest puste to też uznajemy że dane są niepoprawne
+                if (pole.Text == "")
                 {
                     poprawneDane = false;
                 }
-                if (!double.TryParse(pole.Text, out double wynik))
+                if (double.TryParse(pole.Text, out double wynik))
                 {
-                    if (wynik < 0) poprawneDane = false;
+                    if (wynik < 0)
+                    {
+                        poprawneDane = false; //jeżeli pole zawiera liczbę ujemną to uznajemy że dane są niepoprawne
+                    }
                 }
                 else
                 {
-                    poprawneDane = false;
+                    poprawneDane = false; //jeżeli pole nie zawiera poprawnej liczby to też uznajemy że dane są niepoprawne
                 }
+                //zmień kolor pola w zależności od poprawności danych
                 pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
-                if (TextBoxCenaProduktu.Background == Brushes.White &&
-                    TextBoxIloscProduktu.Background == Brushes.White &&
-                    TextBoxNazwaProduktu.Background == Brushes.White)
-                {
-                    ButtonDodaj.IsEnabled = true;
-                }
-                else
-                {
-                    ButtonDodaj.IsEnabled = false;
-                }
+
             }
-        }
-                public void GegrujPodglad()
-                {
-                    string podgladProduktu = string.Empty;
-                    podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, \n";
-                    podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, \n";
-                    podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}, \n";
-                    podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content},\n";
-                    podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
-                    EtykietaPodglad.Text = podgladProduktu;
-        }
+            if (TextBoxNazwaProduktu.Background == Brushes.White &&
+               TextBoxCenaProduktu.Background == Brushes.White &&
+               TextBoxIloscProduktu.Background == Brushes.White)
+            {
+                ButtonDodaj.IsEnabled = true; //jeżeli wszystkie pola są poprawne to włącz przycisk "Dodaj produkt"
             }
+            else
+            {
+                ButtonDodaj.IsEnabled = false; //jeżeli którekolwiek pole jest niepoprawne to wyłącz przycisk "Dodaj produkt"
+            }
+            GenerujPodglad();
         }
+
+        public void GenerujPodglad()
+        {
+            string podgladProduktu = string.Empty;
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, \n";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, \n";
+            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}, \n";
+            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content},\n";
+            podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktow.IsChecked == true ? "Dostępny" : "Niedostępny")}";
+            EtykietaKomunikat.Text = podgladProduktu;
+        }
+
+        private void ButtonDodaj_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TextBoxNazwaProduktu.Text))
+            {
+                MessageBox.Show("Nazwa produktu nie może być pusta!", "Błąd!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string nazwa = TextBoxNazwaProduktu.Text;
+            if (double.TryParse(TextBoxCenaProduktu.Text, out double cena) == false || cena < 0)
+            {
+                MessageBox.Show("Cena nie może być ujemna!", "Błąd!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (int.TryParse(TextBoxIloscProduktu.Text, out int ilosc) == false || ilosc < 0)
+            {
+                MessageBox.Show("Ilość produktu mosi być liczbą całkowitą nie ujemną!", "Błąd!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            //czytamy kategorie  - jako kontent ComboBoxItem na podstawie wybranego elementu ComboBox
+            if (ComboBoxKategoriaProduktu.SelectedItem is not ComboBoxItem wybranaPozycja)
+            {
+                MessageBox.Show("Nie wybrano kategorii produktu!", "Błąd!", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            string kategoria = wybranaPozycja.Content.ToString() ?? "Brak wybranej kategorii";
+            bool dostepny = CheckBoxDostepnoscProduktow.IsChecked == true;
+            Product nowyProdukt = new Product(nazwa, cena, kategoria, ilosc, 0);
+            nowyProdukt.Dostepny = dostepny;
+            produkty.Add(nowyProdukt);
+
+            AktualizujStatystyki();
+            WyczyscFormularz();
+        }
+
+            private void WyczyscFormularz()
+        {
+            TextBoxNazwaProduktu.Text = string.Empty;
+            TextBoxCenaProduktu.Text = string.Empty;
+            TextBoxIloscProduktu.Text = string.Empty;
+            ComboBoxKategoriaProduktu.SelectedItem = -1;
+            CheckBoxDostepnoscProduktow.IsChecked = false;
+            EtykietaKomunikat.Text = string.Empty;
+            TextBoxNazwaProduktu.Focus();
+
+        }
+
+        private void OdswiezStatystyki(object sender, RoutedEventArgs e)
+        {
+            AktualizujStatystyki();
+            WyczyscFormularz();
+        }
+
+        private void PrzyciskWyczysc_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+    }
+}
